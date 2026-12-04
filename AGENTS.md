@@ -1,7 +1,7 @@
 # Agent Instructions
 
 - Treat the Rust Cargo workspace as the supported Storage Insight application.
-  The Tauri/React/Python directories are a separate legacy prototype.
+  Do not reintroduce the removed Tauri/React/Python prototype.
 - Make small, verifiable changes and preserve existing behavior.
 - UI code must not call Windows APIs or perform long-running work.
 - Windows integration belongs in `si-windows`; SQLite repositories belong in

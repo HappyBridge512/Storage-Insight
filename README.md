@@ -5,8 +5,8 @@ read-only directory analysis, drive health, disk performance, duplicate
 discovery, alerts, and report export. The supported application is the Rust
 Cargo workspace binary, `storage-insight`.
 
-The older Tauri/React/Python prototype remains in the repository but is not
-included in or required by the Rust portable release.
+The legacy Tauri/React/Python prototype has been removed. The Rust Cargo
+workspace is the supported application and portable release.
 
 ## Features
 

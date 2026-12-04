@@ -58,3 +58,15 @@ coverage/
 
 # Local scripts output
 scripts/output/
+
+# Removed Tauri/React/Python prototype files retained in older working copies
+/backend/
+/index.html
+/package-lock.json
+/package.json
+/src-tauri/
+/src/
+/tsconfig.json
+/tsconfig.node.json
+/vite.config.ts
+/scripts/check-webview2-runtime.ps1
