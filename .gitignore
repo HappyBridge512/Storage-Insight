@@ -59,7 +59,7 @@ coverage/
 # Local scripts output
 scripts/output/
 
-# Removed Tauri/React/Python prototype files retained in older working copies
+# Legacy Tauri/React/Python prototype (not part of the supported Rust workspace)
 /backend/
 /index.html
 /package-lock.json
