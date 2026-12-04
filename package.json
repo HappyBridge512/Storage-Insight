@@ -1,7 +1,7 @@
 {
   "name": "storage-insight",
   "private": true,
-  "version": "0.1.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "release:check": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/assert-release-ready.ps1",
-    "release:windows": "npm run release:check && tauri build",
+    "release:windows": "npm run release:check && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-portable.ps1",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

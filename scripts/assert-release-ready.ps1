@@ -1,35 +1,31 @@
 $ErrorActionPreference = "Stop"
 
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
-$configPath = Join-Path $root "src-tauri\tauri.conf.json"
-$config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
+$manifestPath = Join-Path $root "crates\si-ui\Cargo.toml"
+$manifest = Get-Content -LiteralPath $manifestPath -Raw
+$versionMatch = [regex]::Match($manifest, '(?m)^version\s*=\s*"([^"]+)"')
 
-function Assert-Condition {
-    param(
-        [bool]$Condition,
-        [string]$Message
-    )
+if (-not $versionMatch.Success) {
+    throw "Could not read the Storage Insight package version."
+}
 
-    if (-not $Condition) {
-        throw $Message
+$requiredFiles = @(
+    "Cargo.lock",
+    "assets\storage-insight.ico",
+    "crates\si-ui\build.rs",
+    "scripts\package-portable.ps1",
+    "RELEASE_NOTES.md"
+)
+
+foreach ($relativePath in $requiredFiles) {
+    $path = Join-Path $root $relativePath
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        throw "Required Rust release file is missing: $relativePath"
     }
 }
 
-$targets = @($config.bundle.targets)
-Assert-Condition ($targets -contains "nsis") "Windows release must build the NSIS installer."
+if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
+    throw "Rust Cargo was not found on PATH."
+}
 
-$webviewMode = $config.bundle.windows.webviewInstallMode
-Assert-Condition ($null -ne $webviewMode) "bundle.windows.webviewInstallMode is required."
-Assert-Condition ($webviewMode.type -eq "offlineInstaller") "WebView2 must use offlineInstaller for clean/offline Windows systems."
-Assert-Condition ([bool]$webviewMode.silent) "WebView2 offline installer must run silently."
-Assert-Condition (-not [string]::IsNullOrWhiteSpace($config.bundle.windows.minimumWebview2Version)) "minimumWebview2Version must be set."
-
-$resources = $config.bundle.resources
-Assert-Condition ($null -ne $resources) "Bundled resources are required."
-Assert-Condition ($null -ne $resources."../backend/bin/storage-insight-backend.exe") "Bundled backend executable is missing from resources."
-Assert-Condition (Test-Path -LiteralPath (Join-Path $root "backend\bin\storage-insight-backend.exe")) "backend\bin\storage-insight-backend.exe does not exist."
-
-Assert-Condition (Test-Path -LiteralPath (Join-Path $root "src-tauri\icons\icon.ico")) "Application icon is missing."
-Assert-Condition (Test-Path -LiteralPath (Join-Path $root "src-tauri\windows\nsis-hooks.nsh")) "NSIS hook file is missing."
-
-Write-Host "Release configuration OK: NSIS + silent WebView2 offline installer + bundled backend."
+Write-Host "Rust workspace release configuration OK (Storage Insight $($versionMatch.Groups[1].Value))."

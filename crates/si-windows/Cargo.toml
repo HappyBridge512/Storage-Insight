@@ -1,0 +1,21 @@
+[package]
+name = "si-windows"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tracing.workspace = true
+si-core = { path = "../si-core" }
+chrono.workspace = true
+sha2.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+tray-icon = "0.19"
+winreg = "0.52"
+
+[dev-dependencies]
+tempfile = "3.13"

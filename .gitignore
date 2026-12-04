@@ -39,8 +39,7 @@ src-tauri/icons/*.ico
 src-tauri/icons/*.icns
 
 # Rust
-src-tauri/target/
-Cargo.lock
+target/
 
 # Temporary
 .tmp-config/

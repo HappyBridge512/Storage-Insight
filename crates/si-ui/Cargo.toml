@@ -1,0 +1,30 @@
+[package]
+name = "storage-insight"
+version = "2.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "storage-insight"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_plot.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+si-core = { path = "../si-core" }
+si-storage = { path = "../si-storage" }
+si-windows = { path = "../si-windows" }
+si-scanner = { path = "../si-scanner" }
+si-alerts = { path = "../si-alerts" }
+chrono.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+winres = "0.1.12"
+
